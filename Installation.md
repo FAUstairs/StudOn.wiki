@@ -1,6 +1,6 @@
 The following installation procedure is based on the official [ILIAS installation documentation](https://docu.ilias.de/ilias.php?baseClass=illmpresentationgui&cmd=layout&ref_id=367&obj_id=220443#install-ilias). Note that the exact dependency versions may vary depending on your operating system and distribution.
 
-## Ubuntu
+# Ubuntu
 
 
 ### MariaDB
@@ -301,7 +301,7 @@ Restart Apache:
 ```
 sudo systemctl restart apache2
 ```
-## WSL(Windows Subsystem of Linux)
+# WSL(Windows Subsystem of Linux)
 
 The WSL installation is the same as Ubuntu however it is better to you configure your Apache to use another port rather than default 80. 
 You can do this on your `ilias.conf` file. 
