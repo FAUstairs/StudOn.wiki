@@ -301,3 +301,47 @@ Restart Apache:
 ```
 sudo systemctl restart apache2
 ```
+## WSL(Windows Subsystem of Linux)
+
+The WSL installation is the same as Ubuntu however it is better to you configure your Apache to use another port rather than default 80. 
+You can do this on your `ilias.conf` file. 
+```
+<VirtualHost *:9000> <-- This place you change if you want use any port.
+    ServerName localhost
+    ServerAdmin webmaster@localhost
+
+    DocumentRoot <code path>
+
+    <Directory <code path>>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/ilias_error.log
+    CustomLog ${APACHE_LOG_DIR}/ilias_access.log combined
+</VirtualHost>
+```
+
+Also, you have to add your costume port on Apache ports list. 
+```
+sudo nano /etc/apache2/ports.conf
+```
+Add your port:
+
+```
+# If you just change the port or add more ports here, you will likely also
+# have to change the VirtualHost statement in
+# /etc/apache2/sites-enabled/000-default.conf
+
+Listen 80
+Listen 8080
+Listen 9000
+<IfModule ssl_module>
+        Listen 443
+</IfModule>
+
+<IfModule mod_gnutls.c>
+        Listen 443
+</IfModule>
+```
